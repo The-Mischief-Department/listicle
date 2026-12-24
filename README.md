@@ -10,6 +10,20 @@ It runs on the home k3s cluster at `lists.example.com`, behind Cloudflare Access
 - **Christmas lists:** one list per person per year. You add to your own list and see everyone else's. "I'll get this"
   claims an item so nobody buys it twice; the list's owner never sees claims, so presents stay a surprise.
 
+## Get it running
+
+Needs: Python 3.12+, Node 22+. Full steps (local, Docker, your own image, k3s/Kubernetes, every environment variable, optional
+integrations and troubleshooting) are in **[docs/GETTING_STARTED.md](docs/GETTING_STARTED.md)**.
+
+```bash
+cd backend && python3 -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"
+DEV_USER_EMAIL=you@example.com LISTS_USERS=you@example.com:You python -m lists_app all     # API :8000 (SQLite)
+cd ../frontend && npm ci && npm run dev                                                    # UI :5173
+```
+
+Part of [The Mischief Department](https://github.com/The-Mischief-Department): self-hostable apps for home labs, MIT licensed.
+An MCP server for these apps is in [mischief-mcp](https://github.com/The-Mischief-Department/mischief-mcp).
+
 ## Who sees what
 
 Sign-in is Google through Cloudflare Access (the Lists Access app allows only the Google identity provider). The app

@@ -1,7 +1,7 @@
 # Deploying Lists to the home cluster
 
-Run everything from Taylor's PC through `ssh node-1` (see the cluster-ops runbook). Every step that changes the
-cluster or Cloudflare needs Taylor's yes first.
+Run everything from the owner's PC through `ssh node-1` (see the cluster-ops runbook). Every step that changes the
+cluster or Cloudflare needs the owner's yes first.
 
 ## 1. Image
 
@@ -73,12 +73,12 @@ apartment app's $10/mo). It is a server key: only places-api, lists-web and maps
 Tag a new version, bump `newTag` in `deploy/k8s/kustomization.yaml`, apply. Roll back with
 `kubectl -n lists rollout undo deploy/<name>` or by applying the previous tag.
 
-## Switching the existing app to Google-only and adding family (Cloudflare change: needs Taylor's yes)
+## Switching the existing app to Google-only and adding family (Cloudflare change: needs the owner's yes)
 
 1. Access app `lists` › Authentication: untick One-time PIN, keep only Google, turn Instant authentication on.
 2. Add a reusable policy "Allow family (lists)": Include › Emails › the family Gmail addresses. Attach it only to the
    `lists` app, never to the shared `assistant` app.
-3. Add the same emails with `:family` to `LISTS_USERS` in `deploy/k8s/config.env`, add `:gifts` to Taylor's entry,
+3. Add the same emails with `:family` to `LISTS_USERS` in `deploy/k8s/config.env`, add `:gifts` to your own entry,
    re-apply, and `rollout restart deploy/lists-web`.
 4. Check in a private window: Google sign-in lands on Lists; a family account sees only the Christmas page.
 

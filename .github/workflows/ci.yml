@@ -6,7 +6,7 @@ on:
 
 jobs:
   backend:
-    runs-on: [self-hosted, pi-arm64]
+    runs-on: ubuntu-latest
     services:
       postgres:
         image: postgres:16-alpine
@@ -33,7 +33,7 @@ jobs:
         run: pytest -q
 
   frontend:
-    runs-on: [self-hosted, pi-arm64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
