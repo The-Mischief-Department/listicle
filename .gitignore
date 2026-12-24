@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+*.db
+frontend/node_modules/
+frontend/dist/
+.env
+deploy/k8s/config.env

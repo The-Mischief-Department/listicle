@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: lists
+resources:
+  - namespace.yaml
+  - web.yaml
+  - modules.yaml
+  - maps-sync.yaml
+  - networkpolicy.yaml
+configMapGenerator:
+  - name: lists-config
+    envs: [config.env]   # copy config.env.example to config.env (gitignored) and fill it in
+generatorOptions:
+  disableNameSuffixHash: false
+images:
+  - name: ghcr.io/the-mischief-department/lists
+    newTag: "0.2.0"

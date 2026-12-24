@@ -1,0 +1,45 @@
+# lists-web: the PWA + API gateway. The only Service the tunnel reaches.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lists-web
+  labels: {app.kubernetes.io/part-of: lists, app: lists-web}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels: {app: lists-web}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/part-of: lists, app: lists-web}
+    spec:
+      imagePullSecrets: [{name: ghcr-pull}]
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: lists-web
+          image: ghcr.io/the-mischief-department/lists
+          args: ["python", "-m", "lists_app", "web"]
+          ports: [{name: http, containerPort: 8000}]
+          envFrom: [{configMapRef: {name: lists-config}}]
+          env:
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: lists-db, key: url}}}
+            - {name: INTERNAL_TOKEN, valueFrom: {secretKeyRef: {name: lists-internal, key: token}}}
+            - {name: GOOGLE_PLACES_KEY, valueFrom: {secretKeyRef: {name: google-places-key, key: key}}}
+          readinessProbe: {httpGet: {path: /healthz, port: 8000}, periodSeconds: 10}
+          livenessProbe: {httpGet: {path: /healthz, port: 8000}, initialDelaySeconds: 20, periodSeconds: 30}
+          resources:
+            requests: {cpu: 25m, memory: 96Mi}
+            limits: {memory: 256Mi}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lists-web
+  labels: {app.kubernetes.io/part-of: lists}
+spec:
+  type: ClusterIP
+  selector: {app: lists-web}
+  ports: [{name: http, port: 8080, targetPort: 8000}]

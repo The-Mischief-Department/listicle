@@ -1,0 +1,38 @@
+# Imports new places from shared Google Maps lists every 4 hours (US Eastern).
+# A failed run is recorded on the source and shown as a banner in the app.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: maps-sync
+  labels: {app.kubernetes.io/part-of: lists}
+spec:
+  schedule: "17 */4 * * *"
+  timeZone: America/New_York
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 600
+      template:
+        metadata:
+          labels: {app.kubernetes.io/part-of: lists, app: maps-sync}
+        spec:
+          restartPolicy: Never
+          imagePullSecrets: [{name: ghcr-pull}]
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+          containers:
+            - name: maps-sync
+              image: ghcr.io/the-mischief-department/lists
+              args: ["python", "-m", "lists_app", "sync"]
+              envFrom: [{configMapRef: {name: lists-config}}]
+              env:
+                - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: lists-db, key: url}}}
+                - {name: GOOGLE_PLACES_KEY, valueFrom: {secretKeyRef: {name: google-places-key, key: key}}}
+              resources:
+                requests: {cpu: 25m, memory: 96Mi}
+                limits: {memory: 256Mi}
+              securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+              volumeMounts: [{name: tmp, mountPath: /tmp}]
+          volumes: [{name: tmp, emptyDir: {}}]
