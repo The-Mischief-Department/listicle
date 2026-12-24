@@ -24,7 +24,7 @@ spec:
           securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
           containers:
             - name: maps-sync
-              image: ghcr.io/the-mischief-department/lists
+              image: ghcr.io/the-mischief-department/listicle
               args: ["python", "-m", "lists_app", "sync"]
               envFrom: [{configMapRef: {name: lists-config}}]
               env:

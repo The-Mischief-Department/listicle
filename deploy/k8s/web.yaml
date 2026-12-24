@@ -17,7 +17,7 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: lists-web
-          image: ghcr.io/the-mischief-department/lists
+          image: ghcr.io/the-mischief-department/listicle
           args: ["python", "-m", "lists_app", "web"]
           ports: [{name: http, containerPort: 8000}]
           envFrom: [{configMapRef: {name: lists-config}}]

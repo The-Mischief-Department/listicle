@@ -1,4 +1,6 @@
-# Getting started: Lists
+# Getting started: Listicle
+
+*Listicle was formerly called `lists`; the repository is now `listicle` (the old GitHub URL redirects). Environment variable prefixes, API paths and Python package names keep their original names.*
 
 Lists is a small family app: **places to try**, a **wish list**, **shopping lists** and **Christmas gift lists**. A React PWA
 talks to a FastAPI backend that runs either as one process (`all`, for development) or as several role pods
@@ -18,8 +20,8 @@ talks to a FastAPI backend that runs either as one process (`all`, for developme
 ## 2. Run it locally (SQLite, no login)
 
 ```bash
-git clone https://github.com/The-Mischief-Department/lists.git
-cd lists
+git clone https://github.com/The-Mischief-Department/listicle.git
+cd listicle
 
 # backend: everything in one process on :8000
 cd backend
@@ -67,22 +69,22 @@ The image's default command is the `web` role (a gateway that proxies to module 
 
 ## 5. Build and publish your own image
 
-The manifests reference `ghcr.io/the-mischief-department/lists` (tag `0.2.0` in `deploy/k8s/kustomization.yaml`), which **does
+The manifests reference `ghcr.io/the-mischief-department/listicle` (tag `0.2.0` in `deploy/k8s/kustomization.yaml`), which **does
 not exist until you build it**. One image serves every role.
 
 ```bash
 docker login ghcr.io -u <your-github-user>        # token with write:packages
-docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/<you>/lists:0.2.0 --push .
+docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/<you>/listicle:0.2.0 --push .
 ```
 
 Or fork the repository and push a tag (`git tag v0.2.0 && git push origin v0.2.0`): `.github/workflows/release.yml` builds
-and pushes `ghcr.io/<owner>/lists`. Make the package public or create a pull secret. Then change the image in
+and pushes `ghcr.io/<owner>/listicle`. Make the package public or create a pull secret. Then change the image in
 `deploy/k8s/kustomization.yaml`:
 
 ```yaml
 images:
-  - name: ghcr.io/the-mischief-department/lists
-    newName: ghcr.io/<you>/lists
+  - name: ghcr.io/the-mischief-department/listicle
+    newName: ghcr.io/<you>/listicle
     newTag: "0.2.0"
 ```
 
@@ -142,7 +144,7 @@ Module pods accept only requests with the shared `X-Internal-Token`.
 
 ## 9. Use it from an AI assistant (MCP)
 
-Lists has no MCP server of its own; [mischief-mcp](https://github.com/The-Mischief-Department/mischief-mcp) exposes read tools
+Lists has no MCP server of its own; [wire](https://github.com/The-Mischief-Department/wire) exposes read tools
 over its HTTP API (`LISTS_URL`, `LISTS_TOKEN`).
 
 ## 10. Troubleshooting

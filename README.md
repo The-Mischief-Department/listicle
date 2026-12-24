@@ -1,4 +1,4 @@
-# Lists
+# Listicle
 
 A private app to track **places to try**, a **wish list**, **shopping lists**, and the family's **Christmas lists**.
 It runs on the home k3s cluster at `lists.example.com`, behind Cloudflare Access with **Google as the only login**.
@@ -22,7 +22,7 @@ cd ../frontend && npm ci && npm run dev                                         
 ```
 
 Part of [The Mischief Department](https://github.com/The-Mischief-Department): self-hostable apps for home labs, MIT licensed.
-An MCP server for these apps is in [mischief-mcp](https://github.com/The-Mischief-Department/mischief-mcp).
+An MCP server for these apps is in [wire](https://github.com/The-Mischief-Department/wire).
 
 ## Who sees what
 
@@ -89,4 +89,4 @@ recreates the four schemas in that database).
 ## Release and deploy
 
 See [deploy/README.md](deploy/README.md). In short: tag `vX.Y.Z`, the release workflow builds `linux/arm64` to
-`ghcr.io/the-mischief-department/lists`, then bump `newTag` in `deploy/k8s/kustomization.yaml` and apply.
+`ghcr.io/the-mischief-department/listicle`, then bump `newTag` in `deploy/k8s/kustomization.yaml` and apply.

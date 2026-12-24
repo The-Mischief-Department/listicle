@@ -13,5 +13,5 @@ configMapGenerator:
 generatorOptions:
   disableNameSuffixHash: false
 images:
-  - name: ghcr.io/the-mischief-department/lists
+  - name: ghcr.io/the-mischief-department/listicle
     newTag: "0.2.0"
